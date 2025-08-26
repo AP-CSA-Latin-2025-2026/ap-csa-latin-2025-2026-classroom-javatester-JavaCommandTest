@@ -18,7 +18,7 @@ jobs:
       uses: classroom-resources/autograding-io-grader@v1
       with:
         test-name: tst1
-        setup-command: javac HelloWorld.java
+        setup-command: javac java0/HelloWorld.java
         command: java FunctionTest
         input: ''
         expected-output: '2'
@@ -30,16 +30,26 @@ jobs:
       uses: classroom-resources/autograding-io-grader@v1
       with:
         test-name: tst2
-        setup-command: javac HelloWorld.java
+        setup-command: javac src/java0/FunctionTest.java
         command: java FunctionTest tst
         input: ''
         expected-output: '2'
         comparison-method: exact
         timeout: 10
+    - name: tst3
+      id: tst3
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: tst3
+        setup-command: ''
+        command: java FunctionTest.tst
+        timeout: 10
+        max-score: 1
     - name: Autograding Reporter
       uses: classroom-resources/autograding-grading-reporter@v1
       env:
         TST1_RESULTS: "${{steps.tst1.outputs.result}}"
         TST2_RESULTS: "${{steps.tst2.outputs.result}}"
+        TST3_RESULTS: "${{steps.tst3.outputs.result}}"
       with:
-        runners: tst1,tst2
+        runners: tst1,tst2,tst3
